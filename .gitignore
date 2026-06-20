@@ -1,0 +1,3 @@
+# Datos locales del navegador / temporales
+*.zip
+.DS_Store

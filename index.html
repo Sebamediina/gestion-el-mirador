@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión El Mirador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================== PANTALLA DE LOGIN (RF02) ===================== -->
+  <section id="login-view" class="login-view">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-logo">🏢</div>
+        <h1>Gestión El&nbsp;Mirador</h1>
+        <p class="brand-sub">Plataforma de administración del edificio</p>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+        <label>Correo electrónico
+          <input type="email" id="login-email" placeholder="usuario@mirador.cl" required />
+        </label>
+        <label>Contraseña
+          <input type="password" id="login-pass" placeholder="••••••••" required />
+        </label>
+        <p id="login-error" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Iniciar sesión</button>
+      </form>
+
+      <div class="login-demo">
+        <p class="muted">Cuentas de demostración (clic para autocompletar):</p>
+        <div class="demo-buttons">
+          <button class="chip" data-email="admin@mirador.cl" data-pass="admin123">👩‍💼 Administrador</button>
+          <button class="chip" data-email="residente@mirador.cl" data-pass="residente123">🏠 Residente</button>
+          <button class="chip" data-email="conserje@mirador.cl" data-pass="conserje123">🛎️ Conserje</button>
+        </div>
+      </div>
+    </div>
+    <p class="login-foot">Prototipo funcional · Evaluación Parcial N°3 · RQY1102</p>
+  </section>
+
+  <!-- ===================== APLICACIÓN ===================== -->
+  <div id="app-view" class="app-view" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-logo sm">🏢</span>
+        <div>
+          <strong>El Mirador</strong>
+          <small id="user-role-label">—</small>
+        </div>
+      </div>
+      <nav id="main-nav" class="main-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="user-mini">
+          <span id="user-avatar" class="avatar">U</span>
+          <div>
+            <strong id="user-name">Usuario</strong>
+            <small id="user-email">—</small>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn" aria-label="Menú">☰</button>
+        <h2 id="page-title">Inicio</h2>
+        <span id="period-badge" class="badge-period"></span>
+      </header>
+      <div id="page-container" class="page-container"></div>
+    </main>
+  </div>
+
+  <!-- Contenedor de modales y notificaciones -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
