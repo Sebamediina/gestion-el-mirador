@@ -105,19 +105,21 @@ const Negocio = {
 
   cuotasDeDepto(deptoId) { return DB.data.cuotas.filter(c => c.deptoId === deptoId); },
 
-  // RF03 — Genera cuotas mensuales distribuyendo el gasto total por alícuota.
+  // RF03 — Genera cuotas mensuales prorrateando cada gasto total por alícuota.
   generarCuotas(periodo, gastos) {
+    const suma = sumaAlicuotas();
+    const prorratea = (total, alicuota) => Math.round(total * (alicuota / suma));
     let creadas = 0;
     DB.data.departamentos.forEach(d => {
       const existe = DB.data.cuotas.some(c => c.deptoId === d.id && c.periodo === periodo);
       if (existe) return;
       DB.data.cuotas.push({
         id: uid("C"), deptoId: d.id, periodo,
-        agua: Math.round(gastos.agua * d.alicuota / 100 * 100) / 100 * 0 + Math.round(gastos.agua * (d.alicuota / sumaAlicuotas())),
-        luz: Math.round(gastos.luz * (d.alicuota / sumaAlicuotas())),
-        gas: Math.round(gastos.gas * (d.alicuota / sumaAlicuotas())),
-        mantencion: Math.round(gastos.mantencion * (d.alicuota / sumaAlicuotas())),
-        remuneraciones: Math.round(gastos.remuneraciones * (d.alicuota / sumaAlicuotas())),
+        agua: prorratea(gastos.agua, d.alicuota),
+        luz: prorratea(gastos.luz, d.alicuota),
+        gas: prorratea(gastos.gas, d.alicuota),
+        mantencion: prorratea(gastos.mantencion, d.alicuota),
+        remuneraciones: prorratea(gastos.remuneraciones, d.alicuota),
         estado: "Pendiente", vence: periodo + "-10"
       });
       creadas++;
