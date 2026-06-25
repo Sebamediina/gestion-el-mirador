@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía de presentación — Gestión El Mirador</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #1f2a37; margin: 0; font-size: 12px; line-height: 1.45; }
+  h1 { font-size: 19px; color: #14365c; margin: 0; }
+  h2 { font-size: 13px; color: #0c7e73; margin: 14px 0 6px; border-bottom: 2px solid #0f9d8f; padding-bottom: 3px; }
+  .sub { color: #6b7280; font-size: 11px; margin: 2px 0 0; }
+  .hd { display: flex; align-items: center; gap: 10px; border-bottom: 3px solid #14365c; padding-bottom: 8px; }
+  .logo { font-size: 30px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  td, th { border: 1px solid #d7deea; padding: 5px 8px; text-align: left; }
+  th { background: #eef2f6; color: #14365c; font-size: 11px; }
+  .creds td { font-family: "Consolas", monospace; }
+  ol { margin: 4px 0; padding-left: 18px; }
+  ol li { margin-bottom: 3px; }
+  .cols { display: flex; gap: 18px; }
+  .cols > div { flex: 1; }
+  .note { background: #fff7ed; border: 1px solid #fdba74; border-radius: 6px; padding: 7px 10px; margin-top: 8px; font-size: 11px; }
+  .tag { background: #e7f6f4; color: #0c7e73; border-radius: 10px; padding: 1px 7px; font-size: 10px; font-weight: 700; }
+  .print-btn { text-align: center; margin: 14px 0; }
+  .print-btn button { background: #0f9d8f; color: #fff; border: none; border-radius: 7px; padding: 9px 18px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  @media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+
+  <div class="print-btn">
+    <button onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+  </div>
+
+  <div class="hd">
+    <div class="logo">🏢</div>
+    <div>
+      <h1>Guía de Presentación — Sistema "Gestión El Mirador"</h1>
+      <p class="sub">Evaluación Parcial N°3 · RQY1102 Ingeniería de Software · Prototipo funcional</p>
+    </div>
+  </div>
+
+  <h2>1. Abrir el prototipo (PC de la institución)</h2>
+  <ol>
+    <li>Copiar al Escritorio el archivo <b>Prototipo_GestionElMirador.zip</b>.</li>
+    <li>Clic derecho → <b>Extraer todo…</b> → <b>Extraer</b>.</li>
+    <li>Abrir la carpeta y hacer <b>doble clic en <code>index.html</code></b> (abrir con <b>Chrome</b> o <b>Edge</b>).</li>
+  </ol>
+
+  <h2>2. Cuentas de acceso (botones que autocompletan en el login)</h2>
+  <table class="creds">
+    <tr><th>Rol</th><th>Correo</th><th>Contraseña</th></tr>
+    <tr><td>👩‍💼 Administrador</td><td>admin@mirador.cl</td><td>admin123</td></tr>
+    <tr><td>🏠 Residente</td><td>residente@mirador.cl</td><td>residente123</td></tr>
+    <tr><td>🛎️ Conserje</td><td>conserje@mirador.cl</td><td>conserje123</td></tr>
+  </table>
+
+  <h2>3. Guion de la demostración (3–4 min)</h2>
+  <div class="cols">
+    <div>
+      <b>Como Administrador</b>
+      <ol>
+        <li><b>Resumen:</b> indicadores (residentes, recaudación, morosidad).</li>
+        <li><b>Residentes:</b> registrar/editar <span class="tag">RF01</span></li>
+        <li><b>Cuotas y Pagos:</b> "Generar cuotas" y "Registrar pago" <span class="tag">RF03 · RF04</span></li>
+        <li><b>Notificaciones:</b> "Enviar recordatorios" <span class="tag">RF06</span></li>
+        <li><b>Egresos / Respaldos</b> <span class="tag">RF07</span> · <b>Informes</b> <span class="tag">RF09</span></li>
+      </ol>
+    </div>
+    <div>
+      <b>Como Residente</b>
+      <ol>
+        <li>Mi Estado de Cuenta → <b>Pagar</b> una cuota.</li>
+        <li>Mostrar el <b>comprobante en PDF</b> <span class="tag">RF05</span></li>
+        <li>Mis Solicitudes → crear una <span class="tag">RF08</span></li>
+      </ol>
+      <b>Como Conserje</b>
+      <ol>
+        <li>Solicitudes → <b>Gestionar</b> (cambiar estado).</li>
+        <li>Registrar <b>Bitácora de turno</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>4. Qué mencionar al profesor (puntos clave)</h2>
+  <ul style="margin:4px 0; padding-left:18px;">
+    <li><b>Herramienta:</b> HTML5 + CSS3 + JavaScript, con arquitectura por capas (MVC adaptado) → mantenibilidad <span class="tag">RNF07</span>.</li>
+    <li><b>Seguridad:</b> contraseñas cifradas con <b>SHA-256</b>, nunca en texto plano <span class="tag">RNF01</span>.</li>
+    <li><b>Usabilidad y movilidad:</b> interfaz intuitiva y <b>responsive</b> <span class="tag">RNF02 · RNF04</span>.</li>
+    <li>El prototipo cubre los <b>9 requisitos funcionales</b> del caso del Edificio El Mirador.</li>
+  </ul>
+
+  <div class="note">
+    ⚠️ <b>Por si acaso:</b> usar Chrome o Edge · no requiere internet · si el comprobante (ventana nueva) se bloquea,
+    permitir ventanas emergentes y reintentar · para empezar "limpio", abrir en modo incógnito (Ctrl+Shift+N) y arrastrar <code>index.html</code>.
+  </div>
+
+</body>
+</html>

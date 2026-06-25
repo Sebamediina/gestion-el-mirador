@@ -319,6 +319,9 @@ const App = {
         </div>
         ${panel("Cuotas del período " + periodoActual(), tablaCuotas(DB.data.cuotas.filter(c => c.periodo === periodoActual()), false))}
         ${panel("Últimas solicitudes", tablaSolicitudesAdmin(DB.data.solicitudes.slice(-5).reverse(), false))}
+        ${panel("Mantenimiento del prototipo",
+          `<p class="muted">Restablece toda la información a los datos de ejemplo originales. Útil para dejar el prototipo limpio antes de una demostración (elimina pagos, cuotas y solicitudes creados durante las pruebas).</p>`,
+          `<button class="btn btn-danger btn-sm" id="btn-reset-demo">♻️ Restablecer datos de demostración</button>`)}
       `;
     },
 
@@ -504,7 +507,22 @@ const App = {
       this.bindPagos();
     },
 
-    dashboard() { this.bindPagos(); },
+    dashboard() {
+      this.bindPagos();
+      el("#btn-reset-demo").onclick = () => modal({
+        title: "Restablecer datos de demostración", okText: "Sí, restablecer",
+        body: `<div class="help-note">Se eliminarán todos los cambios hechos durante las pruebas (pagos, cuotas generadas, solicitudes, notificaciones y bitácora) y se volverá a los datos de ejemplo originales.</div>
+          <p>¿Confirmas que deseas dejar el prototipo limpio?</p>`,
+        onOk: () => {
+          (async () => {
+            DB.reset();
+            await seed();
+            this.go("dashboard");
+            toast("Datos restablecidos. El prototipo quedó limpio.");
+          })();
+        }
+      });
+    },
 
     egresos() {
       document.querySelectorAll("[data-resp]").forEach(b => b.onclick = () =>
